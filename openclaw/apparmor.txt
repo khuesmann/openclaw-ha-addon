@@ -1,0 +1,20 @@
+#include <tunables/global>
+
+profile openclaw flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Capabilities
+  file,
+  signal (send) set=(kill,term,int,hup,cont),
+
+  # Network
+  network inet tcp,
+  network inet udp,
+  network inet6 tcp,
+  network inet6 udp,
+
+  # Deny unsafe capabilities
+  deny network raw,
+  deny network packet,
+  deny ptrace,
+}

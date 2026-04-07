@@ -1,0 +1,70 @@
+configuration:
+  model_provider:
+    name: AI Model Provider
+    description: >-
+      The AI provider to use. 'anthropic' requires an Anthropic API key.
+      'openai' requires an OpenAI API key. 'ollama' runs models locally.
+  model_name:
+    name: Model Name
+    description: >-
+      The model name for your chosen provider. Examples: claude-sonnet-4-6,
+      gpt-4o, llama3.2, mixtral-8x7b.
+  anthropic_api_key:
+    name: Anthropic API Key
+    description: >-
+      Your Anthropic API key (required when using the 'anthropic' provider).
+      Get one at https://console.anthropic.com.
+  openai_api_key:
+    name: OpenAI API Key
+    description: >-
+      Your OpenAI API key (required when using the 'openai' provider).
+  openai_base_url:
+    name: OpenAI-Compatible Base URL
+    description: >-
+      Optional custom base URL for OpenAI-compatible APIs (e.g., a local
+      LiteLLM proxy or another provider's OpenAI-compatible endpoint).
+  homeassistant_token:
+    name: Home Assistant Token
+    description: >-
+      Optional long-lived access token for Home Assistant. If omitted,
+      the add-on uses the supervisor token automatically. Generate one in
+      your HA profile under "Long-Lived Access Tokens".
+  persona_name:
+    name: Persona Name
+    description: The display name for your AI assistant.
+  persona_description:
+    name: Persona Description
+    description: >-
+      A short description of your assistant's personality and capabilities.
+      This is used to shape its responses.
+  telegram_token:
+    name: Telegram Bot Token
+    description: >-
+      Optional. Create a bot via @BotFather on Telegram and paste the token
+      here to control OpenClaw through Telegram messages.
+  telegram_chat_ids:
+    name: Telegram Allowed Chat IDs
+    description: >-
+      Optional. Comma-separated list of Telegram user or chat IDs that are
+      allowed to interact with the bot. Leave empty to pair on first message.
+  discord_token:
+    name: Discord Bot Token
+    description: >-
+      Optional. Paste your Discord bot token here to control OpenClaw through
+      Discord messages.
+  discord_channel_ids:
+    name: Discord Allowed Channel IDs
+    description: >-
+      Optional. Comma-separated list of Discord channel IDs the bot should
+      listen in. Leave empty to respond in all channels.
+  enable_terminal:
+    name: Enable Web Terminal
+    description: >-
+      Expose a web-based terminal (ttyd) at /terminal/ in the ingress UI.
+      Useful for running openclaw CLI commands and installing skills.
+  terminal_port:
+    name: Terminal Port
+    description: Internal port for the ttyd web terminal service.
+  log_level:
+    name: Log Level
+    description: Verbosity of add-on logs visible in the HA add-on log panel.

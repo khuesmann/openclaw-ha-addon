@@ -1,0 +1,67 @@
+worker_processes 1;
+error_log /proc/1/fd/1 warn;
+pid /tmp/nginx.pid;
+
+events {
+    worker_connections 512;
+}
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+    sendfile      on;
+    keepalive_timeout 65;
+
+    # Suppress server version in headers
+    server_tokens off;
+
+    # Temp paths in /tmp to avoid write permission issues
+    client_body_temp_path  /tmp/nginx_client_body;
+    proxy_temp_path        /tmp/nginx_proxy;
+    fastcgi_temp_path      /tmp/nginx_fastcgi;
+    uwsgi_temp_path        /tmp/nginx_uwsgi;
+    scgi_temp_path         /tmp/nginx_scgi;
+
+    # Ingress server (Home Assistant proxy)
+    server {
+        listen 48099;
+        server_name _;
+
+        # Security headers
+        add_header X-Frame-Options SAMEORIGIN;
+        add_header X-Content-Type-Options nosniff;
+
+        # ── OpenClaw Web UI ────────────────────────────────────────────────
+        location / {
+            proxy_pass         http://127.0.0.1:%%OC_PORT%%/;
+            proxy_http_version 1.1;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header   X-Forwarded-Proto $scheme;
+            # WebSocket support
+            proxy_set_header   Upgrade    $http_upgrade;
+            proxy_set_header   Connection "upgrade";
+            proxy_read_timeout 86400;
+        }
+
+        # ── Web Terminal ───────────────────────────────────────────────────
+        location /terminal/ {
+            proxy_pass         http://127.0.0.1:%%TERMINAL_PORT%%/;
+            proxy_http_version 1.1;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header   Upgrade    $http_upgrade;
+            proxy_set_header   Connection "upgrade";
+            proxy_read_timeout 86400;
+        }
+
+        # ── Health check ───────────────────────────────────────────────────
+        location /health {
+            access_log off;
+            return 200 "ok\n";
+            add_header Content-Type text/plain;
+        }
+    }
+}

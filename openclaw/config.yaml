@@ -1,0 +1,58 @@
+name: OpenClaw
+version: "1.0.0"
+slug: openclaw
+description: Personal AI assistant with Home Assistant smart home control
+url: https://openclaw.ai
+arch:
+  - amd64
+  - aarch64
+  - armv7
+init: false
+ingress: true
+ingress_port: 48099
+ports:
+  7788/tcp: null
+  7681/tcp: null
+ports_description:
+  7788/tcp: OpenClaw Gateway API
+  7681/tcp: Web Terminal (ttyd)
+map:
+  - config:rw
+  - share:rw
+tmpfs:
+  - /tmp
+options:
+  model_provider: anthropic
+  model_name: claude-sonnet-4-6
+  anthropic_api_key: null
+  openai_api_key: null
+  openai_base_url: null
+  homeassistant_token: null
+  persona_name: ClawBot
+  persona_description: >-
+    I am ClawBot, your personal Home Assistant AI. I help you control your
+    smart home, check device states, run automations, and answer questions
+    about your home. I am friendly, concise, and practical.
+  telegram_token: null
+  telegram_chat_ids: null
+  discord_token: null
+  discord_channel_ids: null
+  enable_terminal: true
+  terminal_port: 7681
+  log_level: info
+schema:
+  model_provider: list(anthropic|openai|ollama|groq)
+  model_name: str
+  anthropic_api_key: password?
+  openai_api_key: password?
+  openai_base_url: url?
+  homeassistant_token: password?
+  persona_name: str
+  persona_description: str
+  telegram_token: password?
+  telegram_chat_ids: str?
+  discord_token: password?
+  discord_channel_ids: str?
+  enable_terminal: bool
+  terminal_port: int(1024,65535)
+  log_level: list(trace|debug|info|notice|warning|error|fatal)
